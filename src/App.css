@@ -77,6 +77,8 @@ button {
   stroke-linecap: round;
   stroke-linejoin: round;
   pointer-events: none;
+  /* same pencil wobble as the desk scene; the filter lives in DeskScene's <defs> */
+  filter: url(#pencil);
 }
 
 .zigzag {
@@ -240,15 +242,28 @@ button {
   stroke-linejoin: round;
 }
 
+.desk-scene .sketch { filter: url(#pencil); }
+
 .desk-scene .ln { fill: none; }
-.desk-scene .pp { fill: var(--paper); }
+.desk-scene .pp,
+.desk-scene .base { fill: var(--paper); }
 .desk-scene .soft { fill: var(--blush); }
 .desk-scene .caramel { fill: var(--caramel); }
 .desk-scene .ink { fill: var(--ink); }
 .desk-scene .paper-fill { fill: var(--paper); }
 .desk-scene .caramel-dot { fill: var(--caramel); }
+.desk-scene .cheek { fill: var(--dot); opacity: 0.35; }
+.desk-scene .lips { fill: var(--dot); opacity: 0.75; }
+.desk-scene .necklace { stroke-width: 1.2; }
 .desk-scene .thin { stroke-width: 2; }
 .desk-scene .thick { stroke-width: 5; }
+
+/* pencil shading strokes and off-register colour (see <Smudge>) */
+.desk-scene .hatch { stroke-width: 1.4; opacity: 0.55; }
+.desk-scene .smudge {
+  stroke: none;
+  transform: translate(5px, 4px);
+}
 
 .desk-scene .code { fill: var(--paper); }
 .desk-scene .code.dim { opacity: 0.45; }
@@ -284,7 +299,8 @@ button {
   transform: translateY(-6px) rotate(-1.5deg);
 }
 
-.desk-item:focus-visible .pp {
+.desk-item:focus-visible .pp,
+.desk-item:focus-visible .base {
   fill: var(--paper-2);
 }
 

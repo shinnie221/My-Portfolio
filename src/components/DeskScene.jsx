@@ -1,7 +1,10 @@
+import { Children, cloneElement } from "react";
 import { motion } from "framer-motion";
 
 // One clickable object on the desk. The outer <g> carries the hover wiggle
 // (CSS transform), so any SVG transform for placement goes on an inner <g>.
+// Only the drawing gets the pencil filter; the animated hotspot stays crisp
+// (and cheap — a filtered group repaints whenever anything inside animates).
 function Item({ id, label, onOpen, onHover, dot, children }) {
   const open = () => onOpen(id);
   return (
@@ -22,10 +25,23 @@ function Item({ id, label, onOpen, onHover, dot, children }) {
       onFocus={() => onHover(label)}
       onBlur={() => onHover(null)}
     >
-      {children}
+      <g className="sketch">{children}</g>
       <circle className="hotspot-ring" cx={dot[0]} cy={dot[1]} r="9" />
       <circle className="hotspot" cx={dot[0]} cy={dot[1]} r="6" />
     </g>
+  );
+}
+
+// Colour that doesn't quite line up with its outline, like a coloured-pencil
+// fill done in a hurry: paper underlay, nudged colour, then the bare outline.
+function Smudge({ children }) {
+  const shape = Children.only(children);
+  return (
+    <>
+      {cloneElement(shape, { className: "base" })}
+      {cloneElement(shape, { className: `${shape.props.className} smudge` })}
+      {cloneElement(shape, { className: "ln" })}
+    </>
   );
 }
 
@@ -61,52 +77,105 @@ export default function DeskScene({ items, onOpen, onHover }) {
         <clipPath id="window-clip">
           <rect x="112" y="62" width="226" height="186" rx="7" />
         </clipPath>
+        {/* Pencil line: two differently-wobbled copies of the drawing, the
+            second nudged and faint so every stroke looks gone over twice.
+            Also used by the hero clouds (see .cloud in App.css). */}
+        <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="3" result="noiseA" />
+          <feDisplacementMap in="SourceGraphic" in2="noiseA" scale="4" xChannelSelector="R" yChannelSelector="G" result="lineA" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="11" result="noiseB" />
+          <feDisplacementMap in="SourceGraphic" in2="noiseB" scale="5" xChannelSelector="R" yChannelSelector="G" result="lineB" />
+          <feOffset in="lineB" dx="1.4" dy="-1" result="lineBShift" />
+          <feComponentTransfer in="lineBShift" result="ghost">
+            <feFuncA type="linear" slope="0.35" />
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode in="ghost" />
+            <feMergeNode in="lineA" />
+          </feMerge>
+        </filter>
       </defs>
 
       {/* ---------- wall: window (decoration) ---------- */}
-      <rect className="pp" x="110" y="60" width="230" height="190" rx="8" />
-      {windowClouds}
-      <path className="ln" d="M225 60 V250 M110 155 H340" />
-      <rect className="pp" x="96" y="250" width="258" height="14" rx="4" />
-      {/* little cactus on the sill */}
-      <path className="pp" d="M300 250 L296 230 H326 L322 250 Z" />
-      <path className="soft" d="M304 230 V206 Q311 196 318 206 V230 Z" />
-      <path className="ln" d="M304 216 H298 V206 M318 220 H324 V212" />
+      <g className="sketch">
+        <rect className="pp" x="110" y="60" width="230" height="190" rx="8" />
+        {windowClouds}
+        <path className="ln" d="M225 60 V250 M110 155 H340" />
+        <rect className="pp" x="96" y="250" width="258" height="14" rx="4" />
+        <path className="ln hatch" d="M104 268 L112 260 M116 268 L124 260 M128 268 L136 260" />
+        {/* little cactus on the sill */}
+        <path className="pp" d="M300 250 L296 230 H326 L322 250 Z" />
+        <Smudge>
+          <path className="soft" d="M304 230 V206 Q311 196 318 206 V230 Z" />
+        </Smudge>
+        <path className="ln" d="M304 216 H298 V206 M318 220 H324 V212" />
+      </g>
 
       {/* ---------- wall: photo frame → about ---------- */}
-      <Item {...props("about", [505, 98])}>
-        <path className="ln" d="M455 64 L410 92 M455 64 L500 92" />
-        <circle className="ink" cx="455" cy="63" r="4" />
-        <rect className="pp" x="400" y="90" width="110" height="135" rx="4" />
-        <rect className="soft" x="412" y="102" width="86" height="111" rx="2" />
-        <path className="pp" d="M425 213 C428 182 482 182 485 213 Z" />
-        <circle className="pp" cx="455" cy="150" r="19" />
-        <path className="ink" d="M436 150 A19 19 0 0 1 474 150 C466 138 446 138 436 150 Z" />
-        <path className="ink" d="M472 142 C486 146 486 168 478 176 C480 162 476 152 470 148 Z" />
-        <circle className="ink" cx="448" cy="153" r="2" />
-        <circle className="ink" cx="462" cy="153" r="2" />
-        <path className="ln thin" d="M450 161 Q455 165 460 161" />
+      <Item {...props("about", [512, 92])}>
+        <path className="ln" d="M455 58 L404 86 M455 58 L506 86" />
+        <circle className="ink" cx="455" cy="57" r="4" />
+        <rect className="pp" x="392" y="84" width="126" height="156" rx="4" />
+        <Smudge>
+          <rect className="soft" x="404" y="96" width="102" height="132" rx="2" />
+        </Smudge>
+        <path className="ink" d="M418 116 C413 111 415 106 418 109 C421 106 423 111 418 116 Z" />
+        <path className="caramel-dot" d="M494 112 C490 108 491 104 494 106 C497 104 498 108 494 112 Z" />
+
+        {/* portrait: long wavy brown hair, centre part, dark button-up cardigan */}
+        <path className="caramel" d="M455 117 C440 117 430 128 430 146 C430 158 422 166 426 178 C430 190 418 198 422 210 C424 218 418 222 420 227 H490 C492 222 486 218 488 210 C492 198 480 190 484 178 C488 166 480 158 480 146 C480 128 470 117 455 117 Z" />
+        <path className="ink" d="M418 227 C418 198 432 184 455 184 C478 184 492 198 492 227 Z" />
+        {[196, 206, 216].map((y) => (
+          <circle key={y} className="paper-fill" cx="455" cy={y} r="1.8" />
+        ))}
+        <path className="pp" d="M449 164 V184 Q455 190 461 184 V164 Z" />
+        <path className="ln necklace" d="M450 176 Q455 183 460 176" />
+        <ellipse className="pp" cx="455" cy="150" rx="17" ry="20" />
+        {/* front strands start under the fringe so their tops don't show */}
+        <path className="caramel" d="M440 143 C430 152 438 166 432 180 C426 194 440 204 432 216 C430 222 434 225 436 227 H448 C444 218 450 210 444 198 C440 188 448 178 442 164 C440 156 442 148 441 145 Z" />
+        <path className="caramel" d="M470 143 C480 152 472 166 478 180 C484 194 470 204 478 216 C480 222 476 225 474 227 H462 C466 218 460 210 466 198 C470 188 462 178 468 164 C470 156 468 148 469 145 Z" />
+        <path className="caramel" d="M438 148 C436 128 446 120 455 122 C464 120 474 128 472 148 C468 138 462 132 456 130 Q455 134 454 130 C448 132 442 138 438 148 Z" />
+        <path className="ln thin" d="M427 196 C431 204 425 212 428 222 M483 196 C479 204 485 212 482 222" />
+        <path className="ln thin" d="M444 144 Q448 142 452 144 M458 144 Q462 142 466 144" />
+        <ellipse className="ink" cx="448" cy="153" rx="2.8" ry="3.4" />
+        <ellipse className="ink" cx="462" cy="153" rx="2.8" ry="3.4" />
+        <circle className="paper-fill" cx="449" cy="151.8" r="1" />
+        <circle className="paper-fill" cx="463" cy="151.8" r="1" />
+        <ellipse className="cheek" cx="445" cy="160" rx="3" ry="1.8" />
+        <ellipse className="cheek" cx="465" cy="160" rx="3" ry="1.8" />
+        <path className="lips" d="M452 164.5 Q455 163 458 164.5 Q455 167.5 452 164.5 Z" />
+        {/* redraw the photo edge the portrait sits on */}
+        <path className="ln" d="M404 228 H506" />
+        <path className="ln hatch" d="M522 204 L528 194 M522 218 L528 208 M522 232 L528 222" />
       </Item>
 
       {/* ---------- wall: shelf ---------- */}
-      <path className="ln thick" d="M600 256 H905" />
-      <path className="ln" d="M636 258 V284 L664 258 M869 258 V284 L841 258" />
+      <g className="sketch">
+        <path className="ln thick" d="M600 256 H905" />
+        <path className="ln" d="M636 258 V284 L664 258 M869 258 V284 L841 258" />
+        <path className="ln hatch" d="M680 264 L688 258 M692 264 L700 258 M704 264 L712 258 M808 264 L816 258 M820 264 L828 258" />
 
-      {/* plant (decoration) */}
-      <path className="pp" d="M832 214 C820 180 796 176 784 170 C806 166 828 184 832 214 Z" />
-      <path className="pp" d="M836 214 C842 176 864 162 882 160 C870 176 852 190 836 214 Z" />
-      <path className="pp" d="M834 214 C830 186 836 160 846 146 C850 168 844 192 834 214 Z" />
-      <path className="pp" d="M800 256 L792 214 H876 L868 256 Z" />
-      <path className="ln" d="M796 228 H872" />
+        {/* plant (decoration) */}
+        <path className="pp" d="M832 214 C820 180 796 176 784 170 C806 166 828 184 832 214 Z" />
+        <path className="pp" d="M836 214 C842 176 864 162 882 160 C870 176 852 190 836 214 Z" />
+        <path className="pp" d="M834 214 C830 186 836 160 846 146 C850 168 844 192 834 214 Z" />
+        <path className="ln hatch" d="M812 186 L818 180 M822 194 L828 188 M852 190 L858 184 M862 180 L868 174" />
+        <path className="pp" d="M800 256 L792 214 H876 L868 256 Z" />
+        <path className="ln" d="M796 228 H872" />
+        <path className="ln hatch" d="M852 250 L860 236 M860 252 L866 240" />
+      </g>
 
       {/* ---------- shelf: notebooks → blog ---------- */}
       <Item {...props("blog", [712, 160])}>
         <g transform="rotate(10 760 256)">
           <rect className="pp" x="728" y="166" width="34" height="90" rx="3" />
           <path className="ln" d="M728 186 H762 M728 236 H762" />
+          <path className="ln hatch" d="M748 200 L756 192 M748 212 L756 204 M748 224 L756 216" />
         </g>
         <rect className="pp" x="640" y="150" width="80" height="106" rx="5" />
-        <rect className="soft" x="640" y="150" width="16" height="106" rx="4" />
+        <Smudge>
+          <rect className="soft" x="640" y="150" width="16" height="106" rx="4" />
+        </Smudge>
         <rect className="pp" x="670" y="178" width="38" height="22" rx="2" />
         <path className="ln thin" d="M676 186 H702 M676 193 H694" />
         {[164, 180, 196, 212, 228, 244].map((y) => (
@@ -115,21 +184,30 @@ export default function DeskScene({ items, onOpen, onHover }) {
       </Item>
 
       {/* ---------- desk ---------- */}
-      <rect className="pp" x="110" y="464" width="22" height="168" rx="3" />
-      <rect className="pp" x="868" y="464" width="22" height="168" rx="3" />
-      <rect className="pp" x="600" y="464" width="250" height="92" rx="4" />
-      <path className="ln" d="M600 510 H850" />
-      <path className="ln thick" d="M712 487 H738 M712 533 H738" />
-      <rect className="pp" x="80" y="440" width="840" height="24" rx="5" />
-      <path className="ln" d="M46 632 H994" />
+      <g className="sketch">
+        <rect className="pp" x="110" y="464" width="22" height="168" rx="3" />
+        <rect className="pp" x="868" y="464" width="22" height="168" rx="3" />
+        <path className="ln hatch" d="M114 486 L128 472 M114 500 L128 486 M872 486 L886 472 M872 500 L886 486" />
+        <rect className="pp" x="600" y="464" width="250" height="92" rx="4" />
+        <path className="ln" d="M600 510 H850" />
+        <path className="ln thick" d="M712 487 H738 M712 533 H738" />
+        <path className="ln hatch" d="M606 476 L616 468 M606 490 L622 476 M606 504 L628 486 M808 504 L844 476 M826 504 L844 490" />
+        <rect className="pp" x="80" y="440" width="840" height="24" rx="5" />
+        <path className="ln" d="M46 632 H994" />
+        <path className="ln hatch" d="M60 640 L68 632 M76 640 L84 632 M960 640 L968 632 M976 640 L984 632" />
+      </g>
 
       {/* ---------- desk: yarn basket → crochet ---------- */}
       <Item {...props("crochet", [296, 352])}>
         <path className="ln thick" d="M232 384 L286 318" />
         <circle className="ink" cx="287" cy="317" r="4" />
-        <circle className="soft" cx="190" cy="372" r="28" />
+        <Smudge>
+          <circle className="soft" cx="190" cy="372" r="28" />
+        </Smudge>
         <path className="ln thin" d="M168 360 Q190 382 214 362 M164 376 Q190 398 216 380 M176 348 Q204 358 210 392" />
-        <circle className="caramel" cx="250" cy="364" r="32" />
+        <Smudge>
+          <circle className="caramel" cx="250" cy="364" r="32" />
+        </Smudge>
         <path className="ln thin" d="M222 352 Q250 374 280 354 M220 370 Q250 392 282 372 M236 336 Q264 350 270 392" />
         <path className="pp" d="M150 380 H300 L288 437 Q287 440 283 440 H167 Q163 440 162 437 Z" />
         <path className="ln thin" d="M154 398 H296 M157 413 H293 M160 428 H290" />
@@ -149,6 +227,7 @@ export default function DeskScene({ items, onOpen, onHover }) {
         <rect className="code cursor" x="424" y="398" width="12" height="9" rx="1" />
         <path className="pp" d="M372 428 H628 L644 440 H356 Z" />
         <path className="ln thin" d="M480 434 H520" />
+        <path className="ln hatch" d="M610 300 L616 292 M610 316 L618 306 M610 332 L618 322" />
       </Item>
 
       {/* ---------- desk: latte → coffee ---------- */}
@@ -159,9 +238,12 @@ export default function DeskScene({ items, onOpen, onHover }) {
         <ellipse className="pp" cx="690" cy="436" rx="52" ry="6" />
         <path className="ln" d="M722 390 C750 386 750 422 718 420" />
         <path className="pp" d="M654 378 H726 L718 424 Q716 433 706 433 H674 Q664 433 662 424 Z" />
-        <ellipse className="caramel" cx="690" cy="379" rx="36" ry="6" />
+        <Smudge>
+          <ellipse className="caramel" cx="690" cy="379" rx="36" ry="6" />
+        </Smudge>
         <path className="paper-fill" d="M690 384 C682 378 684 374 690 377 C696 374 698 378 690 384 Z" />
         <path className="ln thin" d="M666 400 H714" />
+        <path className="ln hatch" d="M708 406 L702 416 M714 406 L706 422 M716 416 L710 428" />
       </Item>
 
       {/* ---------- desk: letters → contact ---------- */}
@@ -173,10 +255,13 @@ export default function DeskScene({ items, onOpen, onHover }) {
         <g transform="rotate(7 820 396)">
           <rect className="pp" x="782" y="372" width="76" height="50" rx="3" />
           <path className="ln" d="M782 374 L820 400 L858 374" />
-          <path className="soft" d="M820 410 C810 402 812 394 820 399 C828 394 830 402 820 410 Z" />
+          <Smudge>
+            <path className="soft" d="M820 410 C810 402 812 394 820 399 C828 394 830 402 820 410 Z" />
+          </Smudge>
         </g>
         <path className="pp" d="M760 408 H866 V440 H760 Z" />
         <path className="ln thin" d="M774 424 H852" />
+        <path className="ln hatch" d="M846 436 L856 426 M856 436 L864 428" />
       </Item>
 
       {/* ---------- floor: paddle + ball → pickleball ---------- */}
@@ -197,6 +282,7 @@ export default function DeskScene({ items, onOpen, onHover }) {
           ].map(([x, y], i) => (
             <circle key={i} className={i % 3 ? "ink" : "caramel-dot"} cx={x} cy={y} r={i % 2 ? 2.2 : 3} />
           ))}
+          <path className="ln hatch" d="M980 520 L988 510 M978 536 L988 524 M972 550 L984 538" />
         </g>
       </Item>
     </svg>
