@@ -526,34 +526,46 @@ button {
   box-shadow: 0 0 0 var(--ink);
 }
 
+/* One layout for every page: same width, same columns, and everything
+   hangs from the same top line, so stepping between pages the title
+   and the picture never jump around. */
 .panel-body {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 64px;
   width: 100%;
-  max-width: 1100px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 10px 40px 60px;
+  padding: clamp(16px, 6vh, 64px) 48px 72px;
   box-sizing: border-box;
+}
+
+.panel-media {
+  display: flex;
+  justify-content: center;
+  /* line the picture up with the title's cap height */
+  padding-top: 14px;
 }
 
 .panel-title {
   margin: 0;
-  font-size: clamp(64px, 9vw, 120px);
+  font-size: clamp(56px, 7.4vw, 104px);
   line-height: 0.95;
+  text-wrap: balance;
 }
 
 .panel-meta {
-  margin: 10px 0 26px;
+  min-height: 1em;
+  margin: 12px 0 24px;
   font-size: 14px;
   font-style: italic;
   color: var(--ink-soft);
 }
 
 .panel-copy {
-  max-width: 56ch;
+  max-width: 70ch;
   margin: 0 0 14px;
   font-size: 15px;
   line-height: 1.7;
@@ -620,10 +632,6 @@ button {
 }
 
 /* pickleball playground: draggable paddle + ball */
-.panel-body:has(.court) {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-}
-
 .court {
   position: relative;
   justify-self: center;
@@ -659,23 +667,12 @@ button {
   filter: drop-shadow(2px 2px 0 var(--ink));
 }
 
-/* polaroid collage (about panel) */
-/* photo panels: wider page and text column, collage pushed to the right edge */
-.panel-body:has(.collage) {
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  max-width: 1400px;
-}
-
-.panel-body:has(.collage) .panel-copy {
-  max-width: 72ch;
-}
-
+/* polaroid collage: same width on every photo page */
 .collage {
   position: relative;
   width: 100%;
-  max-width: 600px;
+  max-width: 540px;
   aspect-ratio: 1 / 1.08;
-  justify-self: end;
 }
 
 .collage figure {
@@ -856,12 +853,19 @@ button {
 
   .panel-body {
     grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 0 16px 48px;
+    gap: 32px;
+    padding: 8px 20px 48px;
+  }
+
+  .panel-title {
+    font-size: clamp(48px, 13vw, 64px);
+  }
+
+  .panel-media {
+    padding-top: 12px;
   }
 
   .panel-art {
-    order: -1;
     width: min(70%, 240px);
   }
 
@@ -870,18 +874,8 @@ button {
   }
 
   .panel-note {
-    width: 200px;
+    width: 220px;
     font-size: 28px;
-  }
-
-  .panel-body:has(.collage),
-  .panel-body:has(.court) {
-    grid-template-columns: 1fr;
-  }
-
-  .collage {
-    margin-top: 12px;
-    justify-self: center;
   }
 
   .polaroid {
@@ -891,6 +885,8 @@ button {
 
   .panel-copy {
     font-size: 14px;
+    /* justified mono text leaves big gaps on a narrow screen */
+    text-align: left;
   }
 
   .footer {

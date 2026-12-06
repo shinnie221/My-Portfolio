@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope } from "react-icons/fa";
@@ -15,6 +15,13 @@ const CONTACTS = [
 ].filter((c) => LINKS[c.key]);
 
 export default function ItemPanel({ item, index, total, onClose, onStep }) {
+  const panelRef = useRef(null);
+
+  // every page starts at the top, wherever you'd scrolled to on the last one
+  useEffect(() => {
+    panelRef.current?.scrollTo(0, 0);
+  }, [item.id]);
+
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === "Escape") onClose();
@@ -31,6 +38,7 @@ export default function ItemPanel({ item, index, total, onClose, onStep }) {
 
   return (
     <motion.div
+      ref={panelRef}
       className={`panel${item.play ? " panel-play" : ""}`}
       role="dialog"
       aria-modal="true"
@@ -100,19 +108,21 @@ export default function ItemPanel({ item, index, total, onClose, onStep }) {
           )}
         </div>
 
-        {item.photos ? (
-          <PhotoCollage photos={item.photos} aspect={item.collageAspect} />
-        ) : item.image ? (
-          <div className="panel-art">
-            <motion.img
-              className="panel-sticker"
-              src={item.image}
-              alt=""
-              draggable={false}
-              initial={{ rotate: -8, scale: 0.9 }}
-              animate={{ rotate: 3, scale: 1 }}
-              transition={{ type: "spring", stiffness: 120, damping: 12, delay: 0.25 }}
-            />
+        {(item.photos || item.image || item.note) && (
+          <div className="panel-media">
+            {item.photos ? (
+              <PhotoCollage photos={item.photos} aspect={item.collageAspect} />
+            ) : item.image ? (
+              <div className="panel-art">
+                <motion.img
+                  className="panel-sticker"
+                  src={item.image}
+                  alt=""
+                  draggable={false}
+                  initial={{ rotate: -8, scale: 0.9 }}
+                  animate={{ rotate: 3, scale: 1 }}
+                  transition={{ type: "spring", stiffness: 120, damping: 12, delay: 0.25 }}
+                />
           </div>
         ) : (
           item.note && (
@@ -126,6 +136,8 @@ export default function ItemPanel({ item, index, total, onClose, onStep }) {
               <span className="display">{item.note}</span>
             </motion.div>
           )
+        )}
+          </div>
         )}
       </motion.div>
 
