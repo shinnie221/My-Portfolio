@@ -23,7 +23,7 @@ import cheongsamJpg from "./assets/photos/cheongsam.jpg";
 import poutJpg from "./assets/photos/selfie-pout.jpg";
 import carJpg from "./assets/photos/car-window.jpg";
 import balconyJpg from "./assets/photos/cafe-balcony.jpg";
-import spookyJpg from "./assets/photos/spooky-doll.jpg";
+import shinnieJpg from "./assets/photos/shinnie8.jpg";
 
 // Fill these in — empty links are hidden from the contact panel.
 export const LINKS = {
@@ -56,7 +56,7 @@ export const ITEMS = [
       { src: cheongsamJpg, alt: "Shinnie in a cheongsam", x: 1, y: 4, w: 35, rotate: -6 },
       { src: poutJpg, alt: "Shinnie pouting at the camera", x: 36, y: 0, w: 30, rotate: 4, square: true },
       { src: balconyJpg, alt: "Shinnie on a café balcony", x: 67, y: 5, w: 32, rotate: 6 },
-      { src: spookyJpg, alt: "Shinnie with a spooky nurse doll", x: 9, y: 50, w: 33, rotate: 4 },
+      { src: shinnieJpg, alt: "Shinnie with a spooky doll", x: 9, y: 50, w: 33, rotate: 4 },
       { src: carJpg, alt: "Shinnie by a car window", x: 50, y: 47, w: 33, rotate: -4 },
     ],
   },
