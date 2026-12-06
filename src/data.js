@@ -2,6 +2,11 @@ import shinniePng from "./assets/shinnie.png";
 import coffeePng from "./assets/coffee.png";
 import flowerPng from "./assets/flower.png";
 import luzzPng from "./assets/luzz.png";
+import cheongsamJpg from "./assets/photos/cheongsam.jpg";
+import poutJpg from "./assets/photos/selfie-pout.jpg";
+import ponytailJpg from "./assets/photos/ponytail.jpg";
+import sleepyJpg from "./assets/photos/sleepy-bear.jpg";
+import carJpg from "./assets/photos/car-window.jpg";
 
 // Fill these in — empty links are hidden from the contact panel.
 export const LINKS = {
@@ -26,7 +31,15 @@ export const ITEMS = [
       "不懂要写什么 随便写先 :)",
     ],
     tags: ["Crochet", "Pickleball", "Coffee", "Blog", "App / Web Dev"],
-    image: shinniePng,
+    // x / y / w are % of the collage board; captions are yours to change.
+    photos: [
+      { src: cheongsamJpg, caption: "cheongsam day", x: 1, y: 6, w: 34, rotate: -7 },
+      { src: poutJpg, caption: "pouty mode", x: 34, y: 1, w: 32, rotate: 4, square: true },
+      { src: ponytailJpg, caption: "caught mid-pose", x: 65, y: 9, w: 33, rotate: 7 },
+      { src: sleepyJpg, caption: "sleepy bear", x: 7, y: 50, w: 31, rotate: 5 },
+      { src: carJpg, caption: "window seat", x: 39, y: 47, w: 31, rotate: -5 },
+      { src: shinniePng, caption: "me!", x: 68, y: 52, w: 36, rotate: 3, cutout: true },
+    ],
   },
   {
     id: "projects",

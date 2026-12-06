@@ -4,6 +4,7 @@ import { X, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { FaGithub, FaInstagram, FaLinkedin, FaEnvelope } from "react-icons/fa";
 import { LINKS } from "../data";
 import { Zigzag } from "./Doodles";
+import PhotoCollage from "./PhotoCollage";
 
 const CONTACTS = [
   { key: "github", label: "GitHub", Icon: FaGithub },
@@ -98,7 +99,9 @@ export default function ItemPanel({ item, index, total, onClose, onStep }) {
           )}
         </div>
 
-        {item.image ? (
+        {item.photos ? (
+          <PhotoCollage photos={item.photos} />
+        ) : item.image ? (
           <motion.img
             className="panel-sticker"
             src={item.image}
