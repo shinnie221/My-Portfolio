@@ -1,14 +1,14 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
-import { FaGithub, FaInstagram, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 import { LINKS } from "../data";
 import { Zigzag } from "./Doodles";
 import PhotoCollage from "./PhotoCollage";
+import PaddlePlay from "./PaddlePlay";
 
 const CONTACTS = [
   { key: "github", label: "GitHub", Icon: FaGithub },
-  { key: "instagram", label: "Instagram", Icon: FaInstagram },
   { key: "linkedin", label: "LinkedIn", Icon: FaLinkedin },
   { key: "email", label: "Email", Icon: FaEnvelope },
 ].filter((c) => LINKS[c.key]);
@@ -30,7 +30,7 @@ export default function ItemPanel({ item, index, total, onClose, onStep }) {
 
   return (
     <motion.div
-      className="panel"
+      className={`panel${item.play ? " panel-play" : ""}`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="panel-title"
@@ -55,7 +55,7 @@ export default function ItemPanel({ item, index, total, onClose, onStep }) {
       </div>
 
       <motion.div
-        key={item.id}
+        key={`content-${item.id}`}
         className="panel-body"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
@@ -100,17 +100,19 @@ export default function ItemPanel({ item, index, total, onClose, onStep }) {
         </div>
 
         {item.photos ? (
-          <PhotoCollage photos={item.photos} />
+          <PhotoCollage photos={item.photos} aspect={item.collageAspect} />
         ) : item.image ? (
-          <motion.img
-            className="panel-sticker"
-            src={item.image}
-            alt=""
-            draggable={false}
-            initial={{ rotate: -8, scale: 0.9 }}
-            animate={{ rotate: 3, scale: 1 }}
-            transition={{ type: "spring", stiffness: 120, damping: 12, delay: 0.25 }}
-          />
+          <div className="panel-art">
+            <motion.img
+              className="panel-sticker"
+              src={item.image}
+              alt=""
+              draggable={false}
+              initial={{ rotate: -8, scale: 0.9 }}
+              animate={{ rotate: 3, scale: 1 }}
+              transition={{ type: "spring", stiffness: 120, damping: 12, delay: 0.25 }}
+            />
+          </div>
         ) : (
           item.note && (
             <motion.div
@@ -126,6 +128,7 @@ export default function ItemPanel({ item, index, total, onClose, onStep }) {
         )}
       </motion.div>
 
+      {item.play && <PaddlePlay key={`play-${item.id}`} paddle={item.play.paddle} ball={item.play.ball} />}
       <Zigzag className="panel-edge" />
     </motion.div>
   );

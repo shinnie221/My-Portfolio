@@ -165,8 +165,8 @@ export default function DeskScene({ items, onOpen, onHover }) {
         <path className="ln hatch" d="M852 250 L860 236 M860 252 L866 240" />
       </g>
 
-      {/* ---------- shelf: notebooks → blog ---------- */}
-      <Item {...props("blog", [712, 160])}>
+      {/* ---------- shelf: recipe notebooks → cookies ---------- */}
+      <Item {...props("cookies", [712, 160])}>
         <g transform="rotate(10 760 256)">
           <rect className="pp" x="728" y="166" width="34" height="90" rx="3" />
           <path className="ln" d="M728 186 H762 M728 236 H762" />

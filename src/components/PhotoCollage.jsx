@@ -5,19 +5,18 @@ const canDrag =
   typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches;
 
 // Scattered polaroids that can be dragged around and brought to the front.
-// Each photo: { src, caption, x, y, w, rotate, square?, cutout? } — x/y/w in %.
-export default function PhotoCollage({ photos }) {
+// Each photo: { src, alt, x, y, w, rotate, square? } — x/y/w in %.
+export default function PhotoCollage({ photos, aspect }) {
   const boardRef = useRef(null);
   const [stack, setStack] = useState(() => photos.map((_, i) => i));
   const raise = (i) => setStack((s) => [...s.filter((n) => n !== i), i]);
 
   return (
-    <div className="collage" ref={boardRef}>
-      <p className="collage-hint">{canDrag ? "(drag us around!)" : "(my camera roll)"}</p>
+    <div className="collage" ref={boardRef} style={aspect && { aspectRatio: aspect }}>
       {photos.map((p, i) => (
         <motion.figure
           key={p.src}
-          className={p.cutout ? "cutout" : `polaroid${p.square ? " square" : ""}`}
+          className={`polaroid${p.square ? " square" : ""}`}
           style={{ left: `${p.x}%`, top: `${p.y}%`, width: `${p.w}%`, zIndex: stack.indexOf(i) + 1 }}
           initial={{ opacity: 0, y: 30, rotate: 0 }}
           animate={{ opacity: 1, y: 0, rotate: p.rotate }}
@@ -29,8 +28,7 @@ export default function PhotoCollage({ photos }) {
           whileDrag={{ scale: 1.08, rotate: 0 }}
           onPointerDown={() => raise(i)}
         >
-          <img src={p.src} alt={p.caption} draggable={false} />
-          {!p.cutout && <figcaption className="display">{p.caption}</figcaption>}
+          <img src={p.src} alt={p.alt} draggable={false} style={p.aspectRatio ? { aspectRatio: p.aspectRatio } : undefined} />
         </motion.figure>
       ))}
     </div>
