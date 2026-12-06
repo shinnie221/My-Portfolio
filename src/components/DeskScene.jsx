@@ -165,22 +165,29 @@ export default function DeskScene({ items, onOpen, onHover }) {
         <path className="ln hatch" d="M852 250 L860 236 M860 252 L866 240" />
       </g>
 
-      {/* ---------- shelf: recipe notebooks → cookies ---------- */}
-      <Item {...props("cookies", [712, 160])}>
-        <g transform="rotate(10 760 256)">
-          <rect className="pp" x="728" y="166" width="34" height="90" rx="3" />
-          <path className="ln" d="M728 186 H762 M728 236 H762" />
-          <path className="ln hatch" d="M748 200 L756 192 M748 212 L756 204 M748 224 L756 216" />
-        </g>
-        <rect className="pp" x="640" y="150" width="80" height="106" rx="5" />
+      {/* ---------- shelf: cookie jar and cookie → cookies ---------- */}
+      <Item {...props("cookies", [714, 158])}>
+        <path className="pp" d="M650 166 Q640 174 640 188 V242 Q640 256 654 256 H708 Q722 256 722 242 V188 Q722 174 712 166 Z" />
         <Smudge>
-          <rect className="soft" x="640" y="150" width="16" height="106" rx="4" />
+          <rect className="soft" x="646" y="150" width="70" height="16" rx="5" />
         </Smudge>
-        <rect className="pp" x="670" y="178" width="38" height="22" rx="2" />
-        <path className="ln thin" d="M676 186 H702 M676 193 H694" />
-        {[164, 180, 196, 212, 228, 244].map((y) => (
-          <circle key={y} className="pp" cx="648" cy={y} r="3.5" />
+        <path className="ln" d="M672 150 V144 Q681 136 690 144 V150" />
+        {[[661, 195], [697, 199], [662, 232], [697, 232]].map(([x, y]) => (
+          <g key={`${x}-${y}`}>
+            <circle className="caramel" cx={x} cy={y} r="15" />
+            <circle className="ink" cx={x - 5} cy={y - 4} r="2.5" />
+            <circle className="ink" cx={x + 6} cy={y - 1} r="2" />
+            <circle className="ink" cx={x - 1} cy={y + 7} r="2.5" />
+          </g>
         ))}
+        <path className="ln thin" d="M646 177 V235" />
+        <ellipse className="pp" cx="752" cy="251" rx="30" ry="5" />
+        <Smudge>
+          <circle className="caramel" cx="752" cy="229" r="23" />
+        </Smudge>
+        <path className="ink" d="M740 216 L746 218 L743 224 L738 222 Z M759 216 L765 220 L762 225 L756 222 Z M749 233 L755 232 L757 239 L750 241 Z" />
+        <circle className="ink" cx="738" cy="234" r="2" />
+        <circle className="ink" cx="765" cy="234" r="2.5" />
       </Item>
 
       {/* ---------- desk ---------- */}

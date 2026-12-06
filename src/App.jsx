@@ -113,9 +113,9 @@ export default function App() {
 
         {/* ---------- taglines ---------- */}
         <section className="taglines">
-          <motion.p {...reveal}>Part coder, part crafter, part pickleball player</motion.p>
+          <motion.p {...reveal}>Part crafter, part pickleball player, 99.99% soft-hearted Pisces.</motion.p>
           <motion.p {...reveal} transition={{ ...reveal.transition, delay: 0.25 }}>
-            Pull up a chair, stay a while
+            Introvert with social battery at 2%. Please approach gently, I scare easily. Wuwuwuuu 🥹
           </motion.p>
         </section>
 

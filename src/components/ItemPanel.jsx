@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope } from "react-icons/fa";
 import { LINKS } from "../data";
 import { Zigzag } from "./Doodles";
 import PhotoCollage from "./PhotoCollage";
@@ -10,6 +10,7 @@ import PaddlePlay from "./PaddlePlay";
 const CONTACTS = [
   { key: "github", label: "GitHub", Icon: FaGithub },
   { key: "linkedin", label: "LinkedIn", Icon: FaLinkedin },
+  { key: "instagram", label: "Instagram", Icon: FaInstagram },
   { key: "email", label: "Email", Icon: FaEnvelope },
 ].filter((c) => LINKS[c.key]);
 

@@ -28,7 +28,8 @@ import spookyJpg from "./assets/photos/spooky-doll.jpg";
 // Fill these in — empty links are hidden from the contact panel.
 export const LINKS = {
   github: "https://github.com/shinnie221",
-  instagram:
+  instagram: "https://www.instagram.com/shinnie05_/",
+  crochetInstagram:
     "https://www.instagram.com/eighthday_knitch?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
   linkedin: "https://www.linkedin.com/in/shin-nie-cheng-a71417306/",
   email: "shinniecheng221@gmail.com",
@@ -38,16 +39,18 @@ export const LINKS = {
 export const ITEMS = [
   {
     id: "about",
-    label: "the photo frame",
-    menu: "Who's behind it?",
+    label: "Profile",
+    menu: "Profile",
     title: "hi, i'm shinnie.",
-    meta: "Computer Science student · TARUMT · INFP-T",
+    meta: "Pisces Girl · INFP-T",
     body: [
-      "Yoooo guys — I'm a Diploma in Computer Science student at TARUMT, currently looking for an opportunity to gain real, hands-on experience.",
-      "When I'm not coding you'll find me crocheting, chasing a pickleball, or hunting for a good latte.",
-      "不懂要写什么 随便写先 :)",
+      "Yoooo guys!",
+      "I'm a Data Science student at TARUMT, always down to learn, explore and try new things.",
+      "A little bit of everything, master of nothing (yet) HAHAHA.",
+      "When I'm not sleeping, you'll probably find me crocheting, chasing a pickleball, hunting for a good latte, or picking up yet another random hobby.",
+      "Too many random ideas, too many interests, 三分钟热度queen👑 乱七八糟girl but in cute way hehe.",
+      "Introvert by default, extroverts' favourite toy by force. Wuwuwu 😭",
     ],
-    tags: ["Crochet", "Pickleball", "Coffee", "Cookies", "App / Web Dev"],
     // x / y / w are % of the collage board; alt is screen-reader text only.
     photos: [
       { src: cheongsamJpg, alt: "Shinnie in a cheongsam", x: 1, y: 4, w: 35, rotate: -6 },
@@ -59,29 +62,26 @@ export const ITEMS = [
   },
   {
     id: "projects",
-    label: "the laptop",
-    menu: "What have you built?",
+    label: "Projects",
+    menu: "Projects",
     title: "projects.",
-    meta: "Things I've made with code",
+    meta: "",
     body: [
-      "This portfolio — a hand-drawn little corner of the internet built with React, Vite and Framer Motion. Every doodle on the desk is an inline SVG.",
-      "More projects are brewing. Check back soon!",
+      "Too lazy to list everything here lah. Just check my resume",
     ],
-    tags: ["React", "Vite", "Framer Motion", "SVG"],
+    link: { href: "https://one-bite-cookie.vercel.app/", text: "Visit One Bite Cookie" },
     note: "</> more brewing...",
   },
   {
     id: "crochet",
-    label: "the yarn basket",
-    menu: "Do you make things?",
+    label: "Crochet",
+    menu: "Crochet",
     title: "crochet.",
-    meta: "eighthday_knitch · handmade pieces",
     body: [
-      "Handmade crochet pieces — bouquets, bags, pet collars, toys and more. Every stitch is made slowly and with a lot of love.",
-      "Some of my favourite customers have four legs.",
+      "Handmade crochet stuff — bouquets, bags, pet collars, toys and whatever else I randomly feel like making. Every stitch made with love.",
+      "Especially for my four-legged customers. 🐾",
     ],
-    tags: ["Crochet", "Creative"],
-    link: { href: LINKS.instagram, text: "See them on Instagram" },
+    link: { href: LINKS.crochetInstagram, text: "See them on Instagram" },
     collageAspect: "1 / 1.3",
     photos: [
       { src: bouquetJpg, alt: "Crochet bouquet of purple and white flowers", x: 1, y: 2, w: 31, rotate: -5 },
@@ -96,15 +96,14 @@ export const ITEMS = [
   },
   {
     id: "coffee",
-    label: "the latte",
-    menu: "Coffee or tea?",
+    label: "Coffee",
+    menu: "Coffee",
     title: "coffee.",
-    meta: "Daily ritual · cafés, brews & quiet moments",
     body: [
-      "Coffee-fuelled, always. A good latte, a quiet café corner and a laptop is my favourite way to spend an afternoon.",
-      "Got a café recommendation? Send it my way.",
+      "Powered by coffee and random café hopping. A good latte can fix (almost) anything",
+      "Latte art skills? Tulip only :( Any sifu wanna teach me? Handsome ones get priority ：）",
+      "Got a café recommendation? Share share lah hehe.",
     ],
-    tags: ["Lifestyle", "Café"],
     collageAspect: "1 / 1",
     photos: [
       { src: laptopLatteJpg, alt: "Latte next to a laptop on a wooden café table", x: 1, y: 3, w: 33, rotate: -5 },
@@ -117,29 +116,28 @@ export const ITEMS = [
   },
   {
     id: "pickleball",
-    label: "the paddle",
-    menu: "Any sports?",
+    label: "Pickleball",
+    menu: "Pickleball",
     title: "pickleball.",
-    meta: "Weekend courts · still learning the dink",
     body: [
-      "My favourite way to get off the screen. Fast, a little chaotic and always fun.",
-      "Play pickleball with me?",
+      "Been playing for almost a year, but still happily joining beginner games hehe. A noob noob pickleball girl",
+      "No competitions, no pressure, just social games and good vibes. Ask me to join a competition I'll cry :(",
+      "Social battery magically recharges when pickleball is involved， maybe too excited kuttttt",
     ],
-    tags: ["Sport", "Weekends"],
     // drag the paddle into the ball to hit it, or grab and throw the ball
     play: { paddle: paddlePng, ball: ballPng },
   },
   {
     id: "cookies",
-    label: "the recipe notebook",
-    menu: "My cookie business",
+    label: "Cookie",
+    menu: "Cookie",
     title: "cookies.",
-    meta: "My little cookie business",
     body: [
-      "A little sweetness from my corner of the world. Welcome to my cookie business!",
-      "A peek at the cookies, the baking and the little packages that bring it all together.",
+      "From mixing the dough to packing every order, everything is made with love (and probably a little bit of stress).",
+      "Typical MBTI P behaviour — started a business first, planning later. If can make it, then success! If cannot... close shop lor HAHAHA 😭",
+      "You wouldn't wanna see a cute girl crying because she has to close her little cookie business, rightttt?",
+      "Buy cookies, save a small business owner. Win-win whatttt! 🍪🤎",
     ],
-    tags: ["Cookies", "Baking", "Small business"],
     link: { href: "https://one-bite-cookie.vercel.app/", text: "Visit One Bite Cookie" },
     collageAspect: "1 / 1.3",
     photos: [
@@ -152,14 +150,13 @@ export const ITEMS = [
   },
   {
     id: "contact",
-    label: "the letters",
-    menu: "Say hi!",
+    label: "Let's connect",
+    menu: "Let's connect",
     title: "let's connect.",
-    meta: "Open to opportunities, collabs & friendly chats",
     body: [
-      "Always open to new opportunities, collaborations, or just a friendly chat.",
+      "Say hi if you want! I don't bite, but there's a 90% chance I'll see your message, mentally reply, and never actually type it. My social battery runs on its own mysterious schedule.",
     ],
     contact: true,
-    note: "write me a letter :)",
+    note: "Feel free to write, don't feel free to expect a reply",
   },
 ];
