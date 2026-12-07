@@ -134,7 +134,7 @@ export const ITEMS = [
     body: [
       "Made with love, butter and emotional damage",
       "Typical MBTI P behaviour — Business plan? I thought we were just having fun",
-      "Can make it then yay, cannot then close sho HAHAHAp lor",
+      "Can make it then yay, cannot then close shop lor",
       "You wouldn't wanna see a cute girl crying because she has to close her little cookie business, rightttt?",
       "Buy cookies, save a small business owner. Win-win whatttt! 🍪🤎",
     ],
