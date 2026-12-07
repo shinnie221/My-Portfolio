@@ -113,9 +113,9 @@ export default function App() {
 
         {/* ---------- taglines ---------- */}
         <section className="taglines">
-          <motion.p {...reveal}>Part crafter, part pickleball player, 99.99% soft-hearted Pisces.</motion.p>
+          <motion.p {...reveal}>Not a formal portfolio</motion.p>
           <motion.p {...reveal} transition={{ ...reveal.transition, delay: 0.25 }}>
-            Introvert with social battery at 2%. Please approach gently, I scare easily. Wuwuwuuu 🥹
+            Just an interesting soul turning random ideas into reality for fun ；）
           </motion.p>
         </section>
 
@@ -134,11 +134,7 @@ export default function App() {
       {/* ---------- footer ---------- */}
       <footer className="footer">
         <Zigzag className="footer-edge" />
-        <div className="footer-row">
-          <span>MADE WITH ☕ &amp; 🧶</span>
-          <span>shinnie. {new Date().getFullYear()}</span>
-        </div>
-        <p className="display footer-big">thanks for stopping by :)</p>
+        <p className="display footer-big">Welcome to my chaos ：）</p>
         <p className="footer-line">
           is there anything better than a warm latte
           <br />

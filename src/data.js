@@ -28,7 +28,6 @@ import shinnieJpg from "./assets/photos/shinnie8.jpg";
 // Fill these in — empty links are hidden from the contact panel.
 export const LINKS = {
   github: "https://github.com/shinnie221",
-  instagram: "https://www.instagram.com/shinnie05_/",
   crochetInstagram:
     "https://www.instagram.com/eighthday_knitch?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
   linkedin: "https://www.linkedin.com/in/shin-nie-cheng-a71417306/",
@@ -45,11 +44,10 @@ export const ITEMS = [
     meta: "Pisces Girl · INFP-T",
     body: [
       "Yoooo guys!",
-      "I'm a Data Science student at TARUMT, always down to learn, explore and try new things.",
-      "A little bit of everything, master of nothing (yet) HAHAHA.",
-      "When I'm not sleeping, you'll probably find me crocheting, chasing a pickleball, hunting for a good latte, or picking up yet another random hobby.",
-      "Too many random ideas, too many interests, 三分钟热度queen👑 乱七八糟girl but in cute way hehe.",
-      "Introvert by default, extroverts' favourite toy by force. Wuwuwu 😭",
+      "Data Science student at TAR UMT. A little bit of everything, master of nothing (yet) HAHAHA.",
+      "Crocheting, chasing pickleballs, hunting for good lattes and collecting random hobbies.",
+      "Too many random ideas, too many interests, 三分钟热度 queen 👑 乱七八糟 girl, but in a cute way hehe.",
+      "Introvert by default, extroverts' favourite toy by force :(",
     ],
     // x / y / w are % of the collage board; alt is screen-reader text only.
     photos: [
@@ -69,7 +67,7 @@ export const ITEMS = [
     body: [
       "Too lazy to list everything here lah. Just check my resume",
     ],
-    link: { href: "https://one-bite-cookie.vercel.app/", text: "Visit One Bite Cookie" },
+    link: { href: "/resume.pdf", text: "View Resume" },
     note: "</> more brewing...",
   },
   {
@@ -78,7 +76,8 @@ export const ITEMS = [
     menu: "Crochet",
     title: "crochet.",
     body: [
-      "Handmade crochet stuff — bouquets, bags, pet collars, toys and whatever else I randomly feel like making. Every stitch made with love.",
+      "Handmade crochet stuff — bouquets, bags, pet collars, toys and whatever else I randomly feel like making. ",
+      "And many more sitting in my unfinished-project pile. Oops.",
       "Especially for my four-legged customers. 🐾",
     ],
     link: { href: LINKS.crochetInstagram, text: "See them on Instagram" },
@@ -101,7 +100,7 @@ export const ITEMS = [
     title: "coffee.",
     body: [
       "Powered by coffee and random café hopping. A good latte can fix (almost) anything",
-      "Latte art skills? Tulip only :( Any sifu wanna teach me? Handsome ones get priority ：）",
+      "Latte art skills? Tulip only :( Any sifu wanna teach me? Handsome ones get priority huhuhu",
       "Got a café recommendation? Share share lah hehe.",
     ],
     collageAspect: "1 / 1",
@@ -133,8 +132,9 @@ export const ITEMS = [
     menu: "Cookie",
     title: "cookies.",
     body: [
-      "From mixing the dough to packing every order, everything is made with love (and probably a little bit of stress).",
-      "Typical MBTI P behaviour — started a business first, planning later. If can make it, then success! If cannot... close shop lor HAHAHA 😭",
+      "Made with love, butter and emotional damage",
+      "Typical MBTI P behaviour — Business plan? I thought we were just having fun",
+      "Can make it then yay, cannot then close sho HAHAHAp lor",
       "You wouldn't wanna see a cute girl crying because she has to close her little cookie business, rightttt?",
       "Buy cookies, save a small business owner. Win-win whatttt! 🍪🤎",
     ],
@@ -154,9 +154,9 @@ export const ITEMS = [
     menu: "Let's connect",
     title: "let's connect.",
     body: [
-      "Say hi if you want! I don't bite, but there's a 90% chance I'll see your message, mentally reply, and never actually type it. My social battery runs on its own mysterious schedule.",
+      "Say hi! I don't bite, just 90% chance I'll see your message, mentally reply, and never actually type it. My social battery runs on its own mysterious schedule.",
     ],
     contact: true,
-    note: "Feel free to write, don't feel free to expect a reply",
+    note: "Feel free to write, expect nothing tho :)",
   },
 ];
