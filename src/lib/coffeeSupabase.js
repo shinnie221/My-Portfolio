@@ -49,3 +49,17 @@ export function submissionError(error) {
   if (error.code === "anonymous_provider_disabled") return "Posting isn't available yet. Please try again later.";
   return "We couldn't confirm your post. Your text is still here—please try again.";
 }
+
+export async function readOwnedRecommendationIds(signal) {
+  const { data, error } = await client.auth.getSession();
+  if (error) throw error;
+  if (!data.session) return [];
+  const result = await client.rpc("my_cafe_recommendation_ids").abortSignal(signal);
+  if (result.error) throw result.error;
+  return result.data;
+}
+export async function deleteRecommendation(id) {
+  const { data, error } = await client.rpc("delete_cafe_recommendation", { p_id: id });
+  if (error) throw error;
+  if (!data) throw new Error("Recommendation unavailable.");
+}
