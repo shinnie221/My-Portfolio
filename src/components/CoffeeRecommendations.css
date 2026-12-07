@@ -1,0 +1,43 @@
+.coffee-recommendations {
+  min-width: 0; margin-top: 32px; padding: 22px;
+  border: 2px solid var(--ink); border-radius: 14px 14px 6px 6px;
+  background: var(--paper-2); box-shadow: 4px 4px 0 var(--ink);
+}
+.coffee-recommendations-heading { display: flex; align-items: center; gap: 10px; }
+.coffee-recommendations-heading svg { flex: none; }
+.coffee-recommendations-heading h3 { margin: 0; font-size: 34px; line-height: 1.1; }
+.coffee-recommendations-intro { margin: 12px 0 8px; font-size: 13px; line-height: 1.7; }
+.coffee-recommendations-note { font-size: 11px; line-height: 1.7; color: var(--ink-soft); }
+.coffee-form { margin-top: 22px; }
+.coffee-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.coffee-form label { font-size: 12px; margin-top: 8px; }
+.coffee-form label span { color: var(--ink-soft); }
+.coffee-form input, .coffee-form textarea {
+  display: block; width: 100%; min-width: 0; padding: 11px 12px; border: 1.5px solid var(--ink);
+  border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; font-size: 14px;
+}
+.coffee-form textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+.coffee-form input::placeholder, .coffee-form textarea::placeholder { color: var(--ink-soft); }
+.coffee-counter { text-align: right; font-size: 10px; color: var(--ink-soft); }
+.coffee-submit { display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+  padding: 12px 14px; background: var(--ink); color: var(--paper); border: 0; border-radius: 999px; font-size: 12px; margin-top: 8px; }
+.coffee-recommendations button:disabled, .coffee-form fieldset:disabled { opacity: .6; cursor: not-allowed; }
+.coffee-feedback { font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+.coffee-feedback:empty { display: none; }
+.coffee-list-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 26px; padding-top: 20px; border-top: 1.5px dashed var(--ink); }
+.coffee-list-heading h4 { font-size: 30px; margin: 0; }
+.coffee-list-heading button { border: 1px solid var(--ink); border-radius: 50%; background: var(--paper); width: 34px; height: 34px; display: grid; place-items: center; flex: none; }
+.coffee-posts { margin: 16px 0 0; padding: 0; list-style: none; }
+.coffee-posts li { padding: 14px 0; overflow-wrap: anywhere; }
+.coffee-posts li + li { border-top: 1px dashed var(--caramel); }
+.coffee-posts h5 { margin: 0; font-size: 14px; }
+.coffee-post-location { margin: 5px 0; font-size: 11px; color: var(--ink-soft); }
+.coffee-post-comment { font-size: 13px; line-height: 1.7; white-space: pre-wrap; }
+.coffee-post-meta { margin-bottom: 0; font-size: 10px; color: var(--ink-soft); }
+.coffee-recommendations :is(input, textarea, button):focus-visible { outline: 3px solid var(--caramel); outline-offset: 3px; }
+.coffee-sr-only, .coffee-honeypot { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 720px) {
+  .coffee-recommendations { padding: 16px; margin-top: 24px; }
+  .coffee-recommendations-heading h3 { font-size: 29px; }
+  .coffee-form input, .coffee-form textarea { font-size: 16px; }
+}

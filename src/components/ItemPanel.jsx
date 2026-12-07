@@ -6,6 +6,7 @@ import { LINKS } from "../data";
 import { Zigzag } from "./Doodles";
 import PhotoCollage from "./PhotoCollage";
 import PaddlePlay from "./PaddlePlay";
+import CoffeeRecommendations from "./CoffeeRecommendations";
 
 const CONTACTS = [
   { key: "github", label: "GitHub", Icon: FaGithub },
@@ -24,6 +25,8 @@ export default function ItemPanel({ item, index, total, onClose, onStep }) {
 
   useEffect(() => {
     const onKey = (e) => {
+      if (e.defaultPrevented || e.isComposing) return;
+      if (e.target instanceof Element && e.target.closest("input, textarea, select, [contenteditable]:not([contenteditable=false]), [role=textbox]")) return;
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") onStep(1);
       if (e.key === "ArrowLeft") onStep(-1);
@@ -76,6 +79,8 @@ export default function ItemPanel({ item, index, total, onClose, onStep }) {
           {item.body.map((line) => (
             <p key={line} className="panel-copy">{line}</p>
           ))}
+
+          {item.id === "coffee" && <CoffeeRecommendations />}
 
           {item.tags && (
             <ul className="chips">
