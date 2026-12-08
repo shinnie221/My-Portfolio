@@ -137,7 +137,6 @@ export default function CoffeeRecommendations() {
               <input id="cafe-website" name="website" value={fields.website} onChange={change} tabIndex={-1} autoComplete="off" />
             </div>
             <div className="coffee-form-foot">
-              <p className="coffee-recommendations-note">No account needed. Posts are public, and you can delete yours from this browser (until its site data is cleared).</p>
               <button className="coffee-submit" type="submit" disabled={reading}><Send size={15} aria-hidden="true" /> {sending ? "Posting…" : "Share it"}</button>
             </div>
           </fieldset>

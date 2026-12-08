@@ -146,13 +146,8 @@
 .coffee-form-foot {
   grid-column: 1 / -1;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
+  justify-content: flex-end;
 }
-
-.coffee-form-foot .coffee-recommendations-note { max-width: 60ch; }
 
 .coffee-recommendations button:disabled,
 .coffee-form fieldset:disabled { opacity: 0.6; cursor: not-allowed; }
