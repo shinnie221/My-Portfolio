@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, RotateCcw, Send } from "lucide-react";
+import { Plus, RotateCcw, Send, X } from "lucide-react";
 import { commentsConfigured, readRecommendations, postRecommendation, submissionError, readOwnedRecommendationIds, deleteRecommendation } from "../lib/coffeeSupabase";
 import "./CoffeeRecommendations.css";
 
@@ -21,6 +21,13 @@ export default function CoffeeRecommendations() {
   const [error, setError] = useState("");
   const pending = useRef(false);
   const requestId = useRef(null);
+  const [open, setOpen] = useState(false);
+  const cafeInput = useRef(null);
+
+  // opening the form drops you straight into the café name
+  useEffect(() => {
+    if (open) cafeInput.current?.focus();
+  }, [open]);
 
   useEffect(() => {
     if (!commentsConfigured) return;
@@ -64,6 +71,7 @@ export default function CoffeeRecommendations() {
       setOwnedIds((ids) => [...new Set([...ids, saved.id])]);
       setFields(EMPTY); requestId.current = null;
       setNotice("Posted! Thanks for sharing your coffee spot ☕");
+      setOpen(false);
     } catch (cause) { setError(submissionError(cause)); }
     finally { pending.current = false; setSending(false); }
   }
@@ -84,36 +92,62 @@ export default function CoffeeRecommendations() {
 
   return (
     <section className="coffee-recommendations" aria-labelledby="coffee-recommendations-title">
-      <div className="coffee-recommendations-heading">
-        <MessageCircle size={22} aria-hidden="true" />
-        <h3 id="coffee-recommendations-title" className="display">your next coffee stop?</h3>
-      </div>
-      <p className="coffee-recommendations-intro">Drop a café name, where it is, and your must-order drink. Share share lah ☕</p>
-      <p className="coffee-recommendations-note">No account needed. Your nickname and recommendation will be public. You can delete your own posts from this browser unless its saved site data is cleared.</p>
-      {!commentsConfigured && <p role="status">Recommendations are opening soon. Come back for a coffee chat!</p>}
-      <form onSubmit={submit} className="coffee-form">
-        <fieldset disabled={!commentsConfigured || sending}>
-          <legend className="coffee-sr-only">Recommend a café</legend>
-          <label htmlFor="cafe-nickname">Nickname <span>(optional)</span></label>
-          <input id="cafe-nickname" name="nickname" value={fields.nickname} onChange={change} maxLength={40} placeholder="Coffee friend" autoComplete="nickname" />
-          <label htmlFor="cafe-name">Café name</label>
-          <input id="cafe-name" name="cafe" value={fields.cafe} onChange={change} maxLength={100} placeholder="Your favourite coffee spot" required />
-          <label htmlFor="cafe-location">Location</label>
-          <input id="cafe-location" name="location" value={fields.location} onChange={change} maxLength={120} placeholder="Neighbourhood or city" required />
-          <label htmlFor="cafe-comment">What should we try? <span>(optional)</span></label>
-          <textarea id="cafe-comment" name="comment" value={fields.comment} onChange={change} maxLength={800} rows={4} placeholder="The drink, the vibes, the cake… tell us why you love it!" aria-describedby="cafe-counter" />
-          <span id="cafe-counter" className="coffee-counter">{fields.comment.length}/800</span>
-          <div className="coffee-honeypot" aria-hidden="true">
-            <label htmlFor="cafe-website">Leave this field empty</label>
-            <input id="cafe-website" name="website" value={fields.website} onChange={change} tabIndex={-1} autoComplete="off" />
-          </div>
-          <button className="coffee-submit" type="submit" disabled={reading}><Send size={15} aria-hidden="true" /> {sending ? "Posting…" : "Share recommendation"}</button>
-        </fieldset>
-        {error && <p role="alert" className="coffee-feedback">{error}</p>}
-        <p role="status" className="coffee-feedback">{notice}</p>
-      </form>
+      <header className="coffee-head">
+        <div>
+          <h3 id="coffee-recommendations-title" className="display">your next coffee stop?</h3>
+          <p className="coffee-recommendations-intro">Drop a café, where it is, and what to order. Share share lah ☕</p>
+        </div>
+        {commentsConfigured && (
+          <button
+            type="button"
+            className="coffee-toggle"
+            aria-expanded={open}
+            aria-controls="coffee-form"
+            onClick={() => { setOpen((value) => !value); setError(""); }}
+          >
+            {open ? <><X size={15} aria-hidden="true" /> never mind</> : <><Plus size={15} aria-hidden="true" /> recommend a café</>}
+          </button>
+        )}
+      </header>
+      {!commentsConfigured && <p role="status" className="coffee-recommendations-note">Recommendations are opening soon. Come back for a coffee chat!</p>}
+
+      {open && (
+        <form id="coffee-form" onSubmit={submit} className="coffee-form">
+          <fieldset disabled={!commentsConfigured || sending}>
+            <legend className="coffee-sr-only">Recommend a café</legend>
+            <div className="coffee-field">
+              <label htmlFor="cafe-name">Café name</label>
+              <input ref={cafeInput} id="cafe-name" name="cafe" value={fields.cafe} onChange={change} maxLength={100} placeholder="your favourite spot" required />
+            </div>
+            <div className="coffee-field">
+              <label htmlFor="cafe-location">Location</label>
+              <input id="cafe-location" name="location" value={fields.location} onChange={change} maxLength={120} placeholder="neighbourhood or city" required />
+            </div>
+            <div className="coffee-field">
+              <label htmlFor="cafe-nickname">Nickname <span>(optional)</span></label>
+              <input id="cafe-nickname" name="nickname" value={fields.nickname} onChange={change} maxLength={40} placeholder="Coffee friend" autoComplete="nickname" />
+            </div>
+            <div className="coffee-field coffee-field-wide">
+              <label htmlFor="cafe-comment">What should I try? <span>(optional)</span></label>
+              <textarea id="cafe-comment" name="comment" value={fields.comment} onChange={change} maxLength={800} rows={3} placeholder="the drink, the vibes, the cake… tell me why you love it!" aria-describedby="cafe-counter" />
+              <span id="cafe-counter" className="coffee-counter">{fields.comment.length}/800</span>
+            </div>
+            <div className="coffee-honeypot" aria-hidden="true">
+              <label htmlFor="cafe-website">Leave this field empty</label>
+              <input id="cafe-website" name="website" value={fields.website} onChange={change} tabIndex={-1} autoComplete="off" />
+            </div>
+            <div className="coffee-form-foot">
+              <p className="coffee-recommendations-note">No account needed. Posts are public, and you can delete yours from this browser (until its site data is cleared).</p>
+              <button className="coffee-submit" type="submit" disabled={reading}><Send size={15} aria-hidden="true" /> {sending ? "Posting…" : "Share it"}</button>
+            </div>
+          </fieldset>
+          {error && <p role="alert" className="coffee-feedback">{error}</p>}
+        </form>
+      )}
+      <p role="status" className="coffee-feedback">{notice}</p>
+
       <div className="coffee-list-heading">
-        <h4 className="display">the coffee list</h4>
+        <h4 className="display">the coffee list{posts.length > 0 && <span> ({posts.length})</span>}</h4>
         {commentsConfigured && <button type="button" onClick={refresh} disabled={reading || sending || deleting !== null} aria-label="Refresh recommendations"><RotateCcw size={15} aria-hidden="true" /></button>}
       </div>
       {reading && <p role="status" className="coffee-recommendations-note">Loading recommendations…</p>}
@@ -123,14 +157,14 @@ export default function CoffeeRecommendations() {
       <ul className="coffee-posts">
         {posts.map((post) => (
           <li key={post.id}>
-            <h5>{post.cafe}</h5>
-            <p className="coffee-post-location">{post.location}</p>
+            <h5 className="display">{post.cafe}</h5>
+            <p className="coffee-post-location">📍 {post.location}</p>
             {post.comment && <p className="coffee-post-comment">{post.comment}</p>}
-            <p className="coffee-post-meta">{post.nickname} · <time dateTime={post.created_at}>{new Date(post.created_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })}</time></p>
+            <p className="coffee-post-meta">— {post.nickname} · <time dateTime={post.created_at}>{new Date(post.created_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })}</time></p>
             {ownedIds.includes(post.id) && (
               <div className="coffee-delete">
                 {confirmDelete === post.id ? <>
-                  <span>Delete your recommendation?</span>
+                  <span>Delete this?</span>
                   <button type="button" disabled={deleting !== null || reading} onClick={() => remove(post.id)}>{deleting === post.id ? "Deleting…" : "Yes, delete"}</button>
                   <button type="button" disabled={deleting !== null} onClick={() => setConfirmDelete(null)}>Cancel</button>
                 </> : <button type="button" disabled={deleting !== null || reading} onClick={() => setConfirmDelete(post.id)}>Delete</button>}

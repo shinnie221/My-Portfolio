@@ -80,8 +80,6 @@ export default function ItemPanel({ item, index, total, onClose, onStep }) {
             <p key={line} className="panel-copy">{line}</p>
           ))}
 
-          {item.id === "coffee" && <CoffeeRecommendations />}
-
           {item.tags && (
             <ul className="chips">
               {item.tags.map((t) => (
@@ -144,6 +142,9 @@ export default function ItemPanel({ item, index, total, onClose, onStep }) {
         )}
           </div>
         )}
+
+        {/* spans the whole page, under both the text and the photos */}
+        {item.id === "coffee" && <CoffeeRecommendations />}
       </motion.div>
 
       {item.play && <PaddlePlay key={`play-${item.id}`} paddle={item.play.paddle} ball={item.play.ball} />}
